@@ -1,1 +1,1 @@
-# 8Ball-vaja
+print("mali svet")

@@ -10,14 +10,16 @@ def hello_world():
 @app.route("/8ball",methods=["POST"])
 def ball():
 
-
+        
         d= request.form
 
-        if "ljubezen"in vprašanje:
-            return "Kupi raje GPU"
+        vprašanje = d.get("vprašanje")
 
-        odgovori=["Da", "Ne", "Mogoče", "Vprašaj kasneje"]
-        return random.choice(odgovori)
+        if "ljubezen" in vprašanje:
+            return "Kupi raje GPU"
+        else:
+            odgovori=["Da", "Ne", "Mogoče", "Vprašaj kasneje"]
+            return random.choice(odgovori)
     
 
         

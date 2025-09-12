@@ -16,10 +16,25 @@ def ball():
         vprašanje = d.get("vprašanje")
 
         if "ljubezen" in vprašanje:
-            return "Kupi raje GPU"
+            rez = "Kupi raje GPU"
+            return render_template("index.html",rezultat=rez)
+        elif "vikend" in vprašanje:
+            rez = "TikTok all day"
+            return render_template("index.html",rezultat=rez)
+        elif "denar" in vprašanje:
+            rez = "Burek only."
+            return render_template("index.html",rezultat=rez)
+        elif "profesor" in vprašanje:
+            rez ="F speedrun"
+            return render_template("index.html",rezultat=rez)
+        elif vprašanje[-1] == "!":
+            rez ="Ne kriči"
+            return render_template("index.html",rezultat=rez)
+
         else:
             odgovori=["Da", "Ne", "Mogoče", "Vprašaj kasneje"]
-            return random.choice(odgovori)
+            rez =random.choice(odgovori)
+            return render_template("index.html",rezultat=rez)
     
 
         
